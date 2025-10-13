@@ -1,25 +1,25 @@
-# ===============================
-# Dockerfile for Dental Flask API
-# ===============================
+# Use lightweight Python image
 FROM python:3.10-slim
 
-# Install system dependencies
-RUN apt-get update && apt-get install -y git libgl1 && rm -rf /var/lib/apt/lists/*
-
-# Set work directory
+# Set working directory
 WORKDIR /app
 
-# Copy only requirements first (for caching)
-COPY requirements.txt .
+# Install system dependencies required by OpenCV
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libgl1 \
+    libglib2.0-0 \
+    libgthread-2.0-0 \
+    && rm -rf /var/lib/apt/lists/*
 
-# Install dependencies
+# Copy requirements and install Python dependencies
+COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 # Copy app files
 COPY . .
 
-# Expose port for Flask
+# Expose Flask port
 EXPOSE 5000
 
-# Run the Flask app
+# Start Flask app
 CMD ["python", "app.py"]
