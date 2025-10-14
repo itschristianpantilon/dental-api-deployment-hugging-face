@@ -25,7 +25,7 @@ CATEGORIES = {
 }
 num_classes = len(CATEGORIES)
 
-HF_MODEL_URL = "https://huggingface.co/crstiannn/deeplabV3-api/resolve/main/model/deeplabv3_best_epoch29.pth"
+HF_MODEL_URL = "https://huggingface.co/crstiannn/deeplab-api/resolve/main/model/deeplabv3_best_epoch29.pth"
 MODEL_PATH = "model/deeplabv3_best_epoch29.pth"
 
 # Make sure model folder exists
