@@ -14,6 +14,7 @@ app = Flask(__name__)
 # 1. Model & Categories
 # ---------------------------
 from torchvision.models.segmentation import deeplabv3_resnet101
+from torchvision.models.segmentation import DeepLabV3_ResNet101_Weights
 
 CATEGORIES = {
     0: "ground-truth",
@@ -38,7 +39,8 @@ print(f"Model saved at: {MODEL_PATH}")
 
 
 # Load model
-model = deeplabv3_resnet101(weights=None, num_classes=num_classes, aux_loss=False)
+model = deeplabv3_resnet101(weights=None, aux_loss=False)
+model.classifier[4] = torch.nn.Conv2d(256, num_classes, kernel_size=1)
 state_dict = torch.load(MODEL_PATH, map_location="cpu")
 model.load_state_dict(state_dict, strict=False)
 model.eval()
@@ -247,5 +249,3 @@ if __name__ == "__main__":
     import os
     port = int(os.environ.get("PORT", 8080))
     app.run(host="0.0.0.0", port=port)
-
-

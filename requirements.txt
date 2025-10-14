@@ -1,8 +1,15 @@
+# Core
 Flask==3.1.2
 numpy>=1.26,<2.0
-opencv-python==4.9.0.80
 Pillow==11.0.0
-tensorflow-cpu==2.10.0
+
+# Image / CV
+opencv-python-headless==4.9.0.80  # lighter, no GUI deps
+
+# Deep Learning
 torch==2.3.0
 torchvision==0.18.0
 huggingface_hub==0.25.2
+
+# Optional: if not using TensorFlow anywhere, remove it
+# tensorflow-cpu==2.10.0
