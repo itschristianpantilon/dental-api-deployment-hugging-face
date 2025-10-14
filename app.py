@@ -6,6 +6,7 @@ import numpy as np
 import base64
 import cv2
 import os
+from huggingface_hub import hf_hub_download
 
 app = Flask(__name__)
 
@@ -25,20 +26,16 @@ CATEGORIES = {
 }
 num_classes = len(CATEGORIES)
 
-HF_MODEL_URL = "https://huggingface.co/crstiannn/deeplab-api/resolve/main/model/deeplabv3_best_epoch29.pth"
-MODEL_PATH = "model/deeplabv3_best_epoch29.pth"
+# ---------------------------
+# 1. Model location
+# ---------------------------
+REPO_ID = "crstiannn/deeplab-api"
+FILENAME = "model/deeplabv3_best_epoch29.pth"
 
-# Make sure model folder exists
-os.makedirs("model", exist_ok=True)
+print("Downloading model from Hugging Face...")
+MODEL_PATH = hf_hub_download(repo_id=REPO_ID, filename=FILENAME)
+print(f"Model saved at: {MODEL_PATH}")
 
-# Download model if not present locally
-if not os.path.exists(MODEL_PATH):
-    import requests
-    print("Downloading model from Hugging Face...")
-    r = requests.get(HF_MODEL_URL)
-    with open(MODEL_PATH, "wb") as f:
-        f.write(r.content)
-    print("Download complete!")
 
 # Load model
 model = deeplabv3_resnet101(weights=None, num_classes=num_classes, aux_loss=False)
